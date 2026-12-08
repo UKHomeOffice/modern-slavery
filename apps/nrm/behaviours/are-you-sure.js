@@ -4,8 +4,7 @@ const { model: Model } = require('hof');
 const config = require('../../../config');
 const baseUrl = config.saveService.host + ':' + config.saveService.port + '/reports/';
 const logger = require('hof/lib/logger')({ env: config.env });
-
-const encodeEmail = email => Buffer.from(email).toString('hex');
+const { encodeEmail } = require('../../../lib/utilities');
 
 module.exports = superclass => class extends superclass {
   getValues(req, res, next) {
@@ -23,8 +22,8 @@ module.exports = superclass => class extends superclass {
 
   async saveValues(req, res, next) {
     const id = req.body.confirm;
-    const email = encodeEmail(req.sessionModel.get('user-email'));
     try {
+      const email = encodeEmail(req.sessionModel.get('user-email'));
       const model = new Model();
       const params = {
         url: `${baseUrl}${email}/${id}`,

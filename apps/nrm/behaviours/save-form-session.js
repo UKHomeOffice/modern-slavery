@@ -3,6 +3,7 @@
 
 const { model: Model } = require('hof');
 const config = require('../../../config');
+const { normaliseEmail } = require('../../../lib/utilities');
 
 module.exports = superclass => class extends superclass {
   saveValues(req, res, next) {
@@ -40,12 +41,18 @@ module.exports = superclass => class extends superclass {
       req.log('info', `External ID: ${externalID}, Saving Form Session: ${req.sessionModel.get('id')}`);
 
       try {
+        const email = normaliseEmail(req.sessionModel.get('user-email'));
+        if (!email) {
+          throw new Error('Email is required to save a report');
+        }
+        req.sessionModel.set('user-email', email);
+        session['user-email'] = email;
         const model = new Model();
         const params = {
           method: 'POST',
           url: `${config.saveService.host}:${config.saveService.port}/reports`,
           data: {
-            email: req.sessionModel.get('user-email'),
+            email: email,
             id: req.sessionModel.get('id'),
             session: session
           }
