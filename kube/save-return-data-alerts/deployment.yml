@@ -111,7 +111,7 @@ spec:
             runAsNonRoot: true
 
         - name: data-service
-          image: quay.io/ukhomeofficedigital/save-return-api:34b3b0932fd5dd37c78b36d212618fad168506d4
+          image: quay.io/ukhomeofficedigital/save-return-api:b60efdd237df4d30852890890d0c4775abddc79c
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
