@@ -88,6 +88,12 @@
     "supertest": "^7.3.1",
     "supertest-session": "^5.0.1"
   },
+  "resolutions": {
+    "mocha/glob": "^14.0.6",
+    "mocha/minimatch": "^11.0.8",
+    "**/test-exclude/glob": "^14.0.6",
+    "**/test-exclude/minimatch": "^11.0.8"
+},
   "mocha": {
     "reporter": "spec",
     "require": "test/setup.js",
