@@ -3,7 +3,7 @@ const { encodeEmail, normaliseEmail } = require('../../../lib/utilities');
 describe('utilities ', () => {
   describe('normaliseEmail', () => {
     it('trims and lowercases an email address', () => {
-      expect(normaliseEmail('  Anju.Rajan@EXAMPLE.COM  ')).to.equal('anju.rajan@example.com');
+      expect(normaliseEmail('  Test.User@EXAMPLE.COM  ')).to.equal('test.user@example.com');
     });
 
     it('returns an empty string for missing or non-string inputs', () => {

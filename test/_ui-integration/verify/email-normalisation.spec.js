@@ -50,9 +50,9 @@ describe('email normalisation from verification to report save', () => {
       config.env = 'development';
 
       await initSession(app, 'verify', '/who-do-you-work-for', undefined, '/verify');
-      await passStep(app, '/verify/who-do-you-work-for', { 'user-email': '  Anju@HOMEoffice.gov.uk  ' });
-      expect(verifiedEmail).to.equal('anju@homeoffice.gov.uk');
-      expect(sendEmail.firstCall.args[1]).to.equal('anju@homeoffice.gov.uk');
+      await passStep(app, '/verify/who-do-you-work-for', { 'user-email': '  Test@Example.gov.uk  ' });
+      expect(verifiedEmail).to.equal('test@example.gov.uk');
+      expect(sendEmail.firstCall.args[1]).to.equal('test@example.gov.uk');
 
       await passStep(app, '/nrm/start?token=test-token', {});
       await passStep(app, '/nrm/reports', {});
@@ -61,8 +61,8 @@ describe('email normalisation from verification to report save', () => {
       const save = requests.find(options => options.method === 'post' && options.url.endsWith('/reports'));
       expect(save).to.exist;
       const savedReport = JSON.parse(save.data);
-      expect(savedReport.email).to.equal('anju@homeoffice.gov.uk');
-      expect(savedReport.session['user-email']).to.equal('anju@homeoffice.gov.uk');
+      expect(savedReport.email).to.equal('test@example.gov.uk');
+      expect(savedReport.session['user-email']).to.equal('test@example.gov.uk');
     } finally {
       config.env = originalEnv;
       axios.defaults.adapter = originalAdapter;
