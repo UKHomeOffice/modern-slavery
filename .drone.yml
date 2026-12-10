@@ -26,7 +26,7 @@ include_default_and_feature_branches: &include_default_and_feature_branches
     - feature/*
     - deps-*
 
-node_image_name: &node_image_name quay.io/ukhomeofficedigital/hof-nodejs:24.23.0_1-alpine@sha256:64faaac7c1a06035f39330835ffce0f20abf222ccb51d66db779f776ee1489db
+node_image_name: &node_image_name quay.io/ukhomeofficedigital/hof-nodejs:24.23.0_2-alpine@sha256:5f64eae9c77a3b2ec4ba92efc7706de9ef0da090bdccb138b347a3a0c78641f4
 
 trigger:
   branch:
