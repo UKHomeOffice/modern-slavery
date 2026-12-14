@@ -4,8 +4,7 @@ const { model: Model } = require('hof');
 const config = require('../../../config');
 const baseUrl = config.saveService.host + ':' + config.saveService.port + '/reports/';
 const logger = require('hof/lib/logger')({ env: config.env });
-
-const encodeEmail = email => Buffer.from(email).toString('hex');
+const { encodeEmail } = require('../../../lib/utilities');
 
 module.exports = superclass => class extends superclass {
   cleanSession(req) {

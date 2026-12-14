@@ -130,6 +130,9 @@ You can skip the email authentication locally or in some of the testing environm
 
 ## Save and return feature <a name="save-and-return-feature"></a>
 
+Work email addresses are trimmed and lowercased for verification and report storage and lookup.
+Existing reports stored with mixed-case email addresses need a case-insensitive lookup or data migration in the save-return service.
+
 You can develop and test the save and return feature on you local machine. You will need to set up the [save-and-return-api](https://github.com/UKHomeOffice/save-return-api) so it is running on your local machine.
 
 You can then start the server in the api development mode.

@@ -7,8 +7,7 @@ const moment = require('moment');
 const baseUrl = config.saveService.host + ':' + config.saveService.port + '/reports/';
 const _ = require('lodash');
 const { v4: uuidv4 } = require('uuid');
-
-const encodeEmail = email => Buffer.from(email).toString('hex');
+const { encodeEmail } = require('../../../lib/utilities');
 
 module.exports = superclass => class extends superclass {
   cleanSession(req) {

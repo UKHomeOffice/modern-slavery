@@ -8,7 +8,7 @@ process.env.NOTIFY_STUB = 'true';
 process.env.SAS_HOF_EMAIL = 'test@example.com';
 process.env.SKIP_EMAIL = 'test@example.com';
 global.chai = require('chai')
-  .use(require('sinon-chai'))
+  .use(require('sinon-chai').default)
   .use(require('chai-as-promised'));
 chai.use(require('chai-shallow-deep-equal'));
 global.should = chai.should();
