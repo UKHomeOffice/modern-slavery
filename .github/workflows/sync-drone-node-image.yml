@@ -1,0 +1,23 @@
+name: Sync hof-nodejs image in .drone.yml
+
+# Dependabot-triggered pull_request runs read secrets from the Dependabot secrets store.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - Dockerfile
+
+permissions: {}
+
+concurrency:
+  group: sync-drone-node-image-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    permissions:
+      contents: read
+    uses: UKHomeOffice/hof-github-actions/.github/workflows/sync-drone-node-image.yml@main
+    secrets:
+      client-id: ${{ secrets.DEPENDABOT_CLIENT_ID }}
+      private-key: ${{ secrets.DEPENDABOT_PRIVATE_KEY }}
