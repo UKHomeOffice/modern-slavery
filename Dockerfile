@@ -1,7 +1,7 @@
 # -----------------------------
 # Stage 1: Builder
 # -----------------------------
-FROM quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_1-alpine@sha256:408b05a412406058ef0a93c57064243a9a8f80a6a728736ecc06fdf6091ba7f1 AS builder
+FROM quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_5-alpine@sha256:cc4d0b2118b0f8db31ebfa3927adac910f467a752a19f3c1d4c454b70fb4f89d AS builder
 
 USER root
 WORKDIR /app
@@ -13,7 +13,7 @@ RUN yarn install --frozen-lockfile --production
 # -----------------------------
 # Stage 2: Runtime
 # -----------------------------
-FROM quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_1-alpine@sha256:408b05a412406058ef0a93c57064243a9a8f80a6a728736ecc06fdf6091ba7f1
+FROM quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_5-alpine@sha256:cc4d0b2118b0f8db31ebfa3927adac910f467a752a19f3c1d4c454b70fb4f89d
 
 USER root
 
