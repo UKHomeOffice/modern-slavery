@@ -81,7 +81,7 @@
     "dotenv": "^17.4.2",
     "playwright-bdd": "^9.2.0",
     "typescript": "^5.9.3",
-    "puppeteer": "^25.12.0",
+    "puppeteer": "^26.3.0",
     "reqres": "^3.0.1",
     "sinon": "^22.1.0",
     "sinon-chai": "^4.0.1",
