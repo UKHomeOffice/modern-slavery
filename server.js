@@ -10,7 +10,7 @@ const config = require('./config');
 const _ = require('lodash');
 const busboy = require('busboy');
 const bytes = require('bytes');
-const bl = require('bl');
+const { buffer } = require('node:stream/consumers');
 
 const sessionCookiesTable = require('./apps/common/translations/src/en/cookies.json');
 
@@ -105,31 +105,40 @@ app.use((req, res, next) => {
       return next(err);
     }
 
+    const pendingFiles = [];
+    let fileError;
+
     busboyInstance.on('field', function (key, value) {
       req.body[key] = value;
     });
 
     busboyInstance.on('file', function (key, file, fileInfo) {
-      file.pipe(bl(function (err, d) {
-        if (err || !(d.length || fileInfo.filename)) {
-          return;
-        }
-        const fileData = {
-          data: file.truncated ? null : d,
-          name: fileInfo.filename || null,
-          encoding: fileInfo.encoding,
-          mimetype: fileInfo.mimeType,
-          truncated: file.truncated,
-          size: file.truncated ? null : Buffer.byteLength(d, 'binary')
-        };
+      pendingFiles.push(
+        buffer(file)
+          .then(function (d) {
+            if (!(d.length || fileInfo.filename)) {
+              return;
+            }
+            const fileData = {
+              data: file.truncated ? null : d,
+              name: fileInfo.filename || null,
+              encoding: fileInfo.encoding,
+              mimetype: fileInfo.mimeType,
+              truncated: file.truncated,
+              size: file.truncated ? null : Buffer.byteLength(d, 'binary')
+            };
 
-        if (settings.multi) {
-          req.files[key] = req.files[key] || [];
-          req.files[key].push(fileData);
-        } else {
-          req.files[key] = fileData;
-        }
-      }));
+            if (settings.multi) {
+              req.files[key] = req.files[key] || [];
+              req.files[key].push(fileData);
+            } else {
+              req.files[key] = fileData;
+            }
+          })
+          .catch(function (err) {
+            fileError = fileError || err;
+          })
+      );
     });
 
     let error;
@@ -143,7 +152,10 @@ app.use((req, res, next) => {
       if (error) {
         return;
       }
-      next();
+      // buffer() resolves asynchronously, so wait for every file before continuing
+      Promise.all(pendingFiles).then(function () {
+        next(fileError);
+      });
     });
     req.files = req.files || {};
     req.body = req.body || {};
